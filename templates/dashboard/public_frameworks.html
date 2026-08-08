@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Frameworks | Pluggedspace Internal Complianceos{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <header class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Supported Compliance Frameworks</h1>
+        <p class="text-gray-600">Explore the security, quality, and regulatory standards supported by Pluggedspace Internal Complianceos.</p>
+    </header>
+
+    <div class="space-y-8">
+        {% for framework in frameworks %}
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <!-- Framework Header -->
+            <div class="bg-slate-900 text-white p-6">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-md uppercase">{{ framework.code }}</span>
+                            <h2 class="text-xl font-bold">{{ framework.name }}</h2>
+                        </div>
+                        <p class="text-slate-400 text-sm mt-1">Version: {{ framework.version }}</p>
+                    </div>
+                </div>
+                <p class="text-slate-300 text-sm mt-4 border-t border-slate-800 pt-4">{{ framework.description }}</p>
+            </div>
+
+            <!-- Clauses and Controls list -->
+            <div class="p-6">
+                <h3 class="font-bold text-gray-900 mb-4 text-base">Framework Requirements & Controls</h3>
+                
+                {% if framework.clauses.all %}
+                <div class="space-y-4">
+                    {% for clause in framework.clauses.all %}
+                        {% if not clause.parent %}
+                        <div class="border border-gray-100 rounded-xl p-4 bg-gray-50/50">
+                            <h4 class="font-bold text-gray-900 text-sm">{{ clause.code }} - {{ clause.title }}</h4>
+                            {% if clause.description %}
+                                <p class="text-xs text-gray-600 mt-1">{{ clause.description }}</p>
+                            {% endif %}
+                            
+                            <!-- Subclauses/Controls -->
+                            <div class="mt-3 pl-4 border-l border-gray-200 space-y-3">
+                                <!-- Direct Controls under this parent clause -->
+                                {% for control in clause.controls.all %}
+                                <div class="bg-white p-3 rounded-lg border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-start justify-between gap-2">
+                                    <div class="flex-1">
+                                        <h5 class="font-semibold text-xs text-gray-800">{{ control.code }}: {{ control.title }}</h5>
+                                        <p class="text-[11px] text-gray-500 mt-1"><span class="font-semibold">Objective:</span> {{ control.objective }}</p>
+                                        {% if control.description %}
+                                            <p class="text-[11px] text-gray-600 mt-1">{{ control.description }}</p>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                {% endfor %}
+
+                                <!-- Children clauses -->
+                                {% for child in clause.children.all %}
+                                <div class="mt-2 bg-white/60 p-3 rounded-lg border border-gray-150">
+                                    <h5 class="font-bold text-xs text-gray-800">{{ child.code }} - {{ child.title }}</h5>
+                                    {% if child.description %}
+                                        <p class="text-[11px] text-gray-500 mt-0.5">{{ child.description }}</p>
+                                    {% endif %}
+                                    
+                                    <!-- Controls under child clause -->
+                                    {% if child.controls.all %}
+                                    <div class="mt-2 pl-3 border-l border-gray-300 space-y-2">
+                                        {% for ctrl in child.controls.all %}
+                                        <div class="bg-white p-2.5 rounded border border-gray-100 shadow-sm">
+                                            <h6 class="font-semibold text-xs text-gray-800">{{ ctrl.code }}: {{ ctrl.title }}</h6>
+                                            <p class="text-[10px] text-gray-500 mt-0.5"><span class="font-semibold">Objective:</span> {{ ctrl.objective }}</p>
+                                            {% if ctrl.description %}
+                                                <p class="text-[10px] text-gray-600 mt-0.5">{{ ctrl.description }}</p>
+                                            {% endif %}
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                {% else %}
+                    <p class="text-sm text-gray-500">No clauses or requirements listed for this framework yet.</p>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-12 text-center">
+            <i class="fas fa-folder-open fa-3x text-gray-300 mb-4"></i>
+            <h2 class="text-xl font-bold text-gray-900 mb-1">No Frameworks Loaded</h2>
+            <p class="text-gray-500">Run the seed frameworks command to automatically import default compliance frameworks.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

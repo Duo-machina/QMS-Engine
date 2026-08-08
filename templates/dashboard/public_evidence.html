@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Evidence | Pluggedspace Internal Complianceos{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <header class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Compliance Evidence & Policies</h1>
+        <p class="text-gray-600">Browse the certified policies, documentation, and records proving our compliance stance.</p>
+    </header>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200 bg-slate-900 text-white">
+            <h2 class="font-bold text-lg">Approved Evidence Repository</h2>
+        </div>
+        
+        <div class="divide-y divide-gray-200">
+            {% for doc in evidence %}
+            <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-gray-50 transition-colors">
+                <div class="flex-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 text-xs font-semibold rounded bg-blue-100 text-blue-800 uppercase">{{ doc.evidence_type }}</span>
+                        <h3 class="font-bold text-gray-900 text-base">{{ doc.title }}</h3>
+                    </div>
+                    {% if doc.description %}
+                        <p class="text-sm text-gray-600 mt-1.5">{{ doc.description }}</p>
+                    {% endif %}
+                    
+                    <!-- Mapping details -->
+                    {% if doc.control_mappings.all %}
+                    <div class="flex items-center gap-2 mt-3 flex-wrap">
+                        <span class="text-xs text-gray-500 font-medium">Satisfies:</span>
+                        {% for mapping in doc.control_mappings.all %}
+                            <span class="bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded border border-slate-200 font-mono" title="{{ mapping.control.title }}">
+                                {{ mapping.control.code }}
+                            </span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    {% if doc.file %}
+                        <a href="{{ doc.file.url }}" target="_blank" class="px-4 py-2 bg-slate-800 text-white rounded-lg text-sm font-semibold hover:bg-slate-700 transition-colors flex items-center gap-2 shadow-sm">
+                            <i class="fas fa-download"></i> View Document
+                        </a>
+                    {% elif doc.file_url %}
+                        <a href="{{ doc.file_url }}" target="_blank" class="px-4 py-2 bg-slate-800 text-white rounded-lg text-sm font-semibold hover:bg-slate-700 transition-colors flex items-center gap-2 shadow-sm">
+                            <i class="fas fa-external-link-alt"></i> External Link
+                        </a>
+                    {% else %}
+                        <span class="text-xs text-gray-400">No file uploaded</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="p-12 text-center text-gray-500">
+                <i class="fas fa-file-shield fa-3x text-gray-300 mb-4"></i>
+                <h3 class="text-lg font-bold text-gray-900 mb-1">No Approved Evidence Found</h3>
+                <p class="text-sm text-gray-500">Only evidence and policies that are marked as 'Approved' by the compliance manager are displayed publicly.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

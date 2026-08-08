@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Audits | Pluggedspace Internal Complianceos{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <header class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Audit Reports & Cycles</h1>
+        <p class="text-gray-600">History of internal and external audit reviews verifying control effectiveness.</p>
+    </header>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200 bg-slate-900 text-white">
+            <h2 class="font-bold text-lg">Completed Audit Trail</h2>
+        </div>
+        
+        <div class="divide-y divide-gray-200">
+            {% for audit in audits %}
+            <div class="p-6">
+                <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <span class="bg-green-100 text-green-800 border border-green-200 text-xs font-bold px-2 py-0.5 rounded-full uppercase flex items-center gap-1">
+                                <i class="fas fa-check-double text-[10px]"></i> {{ audit.status }}
+                            </span>
+                            <h3 class="font-bold text-gray-900 text-base">{{ audit.framework.name }} Audit</h3>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Audit conducted on: {{ audit.actual_date|date:"F d, Y" }}</p>
+                        
+                        <div class="mt-4">
+                            <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500">Audit Scope</h4>
+                            <p class="text-sm text-gray-700 mt-1 bg-gray-50 p-3 rounded-lg border border-gray-100 font-serif">{{ audit.scope }}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                {% if audit.notes %}
+                <div class="mt-4 border-t border-gray-100 pt-4">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-500">Auditor Notes</h4>
+                    <p class="text-xs text-gray-600 mt-1 whitespace-pre-line">{{ audit.notes }}</p>
+                </div>
+                {% endif %}
+            </div>
+            {% empty %}
+            <div class="p-12 text-center text-gray-500">
+                <i class="fas fa-clipboard-list fa-3x text-gray-300 mb-4"></i>
+                <h3 class="text-lg font-bold text-gray-900 mb-1">No Completed Audits Found</h3>
+                <p class="text-sm text-gray-500">Only audits marked as 'Completed' are displayed publicly in the Trust Center audit trail.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

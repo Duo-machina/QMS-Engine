@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Pluggedspace Internal Complianceos{% endblock %}</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Pluggedspace Internal Complianceos is a modern compliance operating system for auditing and evidence management under ISO 27001, SOC 2, GDPR, and ISO 9001.">
+    <meta name="keywords" content="compliance, trust center, iso 27001, soc 2, gdpr, iso 9001, audit, evidence, risk management">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://trust.pluggedspace.org{{ request.path }}">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pluggedspace Internal Complianceos">
+    <meta property="og:description" content="A modern compliance operating system for managing evidence and audit ready status.">
+    <meta property="og:image" content="{% static 'logo.png' %}">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'logo.png' %}">
+    
+    <!-- Stylesheets & Scripts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+    <div class="min-h-screen flex flex-col">
+        <!-- Navigation -->
+        <nav class="bg-slate-900 text-white shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center">
+                        <a href="/" class="flex items-center gap-2 text-xl font-bold tracking-tight">
+                            <i class="fas fa-shield-halved text-blue-400"></i>
+                            <span>Pluggedspace Internal Compliance<span class="text-blue-400">os</span></span>
+                        </a>
+                        <div class="hidden md:block ml-10">
+                            <div class="flex items-baseline space-x-4">
+                                <a href="/" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-800 transition-colors">Dashboard</a>
+                                <a href="/frameworks/" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-800 transition-colors">Frameworks</a>
+                                <a href="/evidence/" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-800 transition-colors">Evidence</a>
+                                <a href="/audits/" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-800 transition-colors">Audits</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        {% if user.is_authenticated %}
+                            <span class="text-sm text-slate-400">Welcome, {{ user.username }}</span>
+                            <div class="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold">
+                                {{ user.username|first|upper }}
+                            </div>
+                        {% else %}
+                            <a href="/admin/login/?next=/" class="text-sm text-slate-400 hover:text-white transition-colors"><i class="fas fa-sign-in-alt mr-1"></i> Admin Login</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-grow">
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-gray-200 py-6">
+            <div class="max-w-7xl mx-auto px-4 text-center text-sm text-gray-500">
+                &copy; {% now "Y" %} Pluggedspace Internal Complianceos. All rights reserved.
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
