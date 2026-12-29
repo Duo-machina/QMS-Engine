@@ -1,0 +1,38 @@
+{% extends "base/base.html" %}
+{% block breadcrumb %}Evidence Repository{% endblock %}
+{% block content %}
+<h1 class="text-xl font-semibold mb-6">Evidence Repository</h1>
+<div class="bg-white border border-slate-200 rounded-xl p-5 mb-6">
+  <h2 class="text-sm font-semibold mb-3">Upload Evidence</h2>
+  <form method="post" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-4 gap-3 text-sm">
+    {% csrf_token %}
+    <input name="title" placeholder="Evidence title" required class="rounded-lg border border-slate-300 px-3 py-2">
+    <select name="source_type" class="rounded-lg border border-slate-300 px-3 py-2">
+      {% for k, v in source_types %}<option value="{{ k }}">{{ v }}</option>{% endfor %}
+    </select>
+    <input name="expiry_date" type="date" class="rounded-lg border border-slate-300 px-3 py-2">
+    <input name="file" type="file" required class="rounded-lg border border-slate-300 px-2 py-1.5 text-xs">
+    <button type="submit" class="bg-slate-900 text-white rounded-lg px-4 py-2 font-medium hover:bg-slate-800">Upload</button>
+  </form>
+</div>
+<div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 border-b border-slate-200 text-left text-slate-600">
+      <tr><th class="px-4 py-3">Title</th><th class="px-4 py-3">Source</th><th class="px-4 py-3">Version</th><th class="px-4 py-3">Expiry</th><th class="px-4 py-3">Status</th></tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      {% for r in records %}
+      <tr>
+        <td class="px-4 py-3"><a href="{% url 'evidence-detail' r.pk %}" class="font-medium hover:underline">{{ r.title }}</a></td>
+        <td class="px-4 py-3 text-slate-600">{{ r.get_source_type_display }}</td>
+        <td class="px-4 py-3">{% if r.current_version %}v{{ r.current_version.version_number }}{% else %}-{% endif %}</td>
+        <td class="px-4 py-3 text-slate-500">{{ r.expiry_date|default:"—" }}</td>
+        <td class="px-4 py-3"><span class="px-2 py-0.5 text-xs rounded bg-slate-100 text-slate-700">{{ r.get_status_display }}</span></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="px-4 py-6 text-center text-slate-400">No evidence uploaded yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

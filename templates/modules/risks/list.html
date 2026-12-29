@@ -1,0 +1,41 @@
+{% extends "base/base.html" %}
+{% block breadcrumb %}Risks &amp; Opportunities{% endblock %}
+{% block content %}
+<h1 class="text-xl font-semibold mb-6">Risks &amp; Opportunities</h1>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+  <div class="bg-white border border-slate-200 rounded-xl p-5">
+    <h2 class="text-sm font-semibold mb-3">Register Risk</h2>
+    <form method="post" class="space-y-2 text-sm">
+      {% csrf_token %}<input type="hidden" name="kind" value="risk">
+      <div class="grid grid-cols-2 gap-2">
+        <input name="code" placeholder="RSK-001" required class="rounded-lg border border-slate-300 px-3 py-2">
+        <select name="category" class="rounded-lg border border-slate-300 px-3 py-2">{% for k, v in categories %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+      </div>
+      <input name="title" placeholder="Risk title" required class="w-full rounded-lg border border-slate-300 px-3 py-2">
+      <button class="bg-slate-900 text-white rounded-lg px-4 py-2 font-medium">Add Risk</button>
+    </form>
+  </div>
+  <div class="bg-white border border-slate-200 rounded-xl p-5">
+    <h2 class="text-sm font-semibold mb-3">Register Opportunity</h2>
+    <form method="post" class="space-y-2 text-sm">
+      {% csrf_token %}<input type="hidden" name="kind" value="opportunity">
+      <div class="grid grid-cols-2 gap-2">
+        <input name="code" placeholder="OPP-001" required class="rounded-lg border border-slate-300 px-3 py-2">
+        <select name="category" class="rounded-lg border border-slate-300 px-3 py-2">{% for k, v in categories %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+      </div>
+      <input name="title" placeholder="Opportunity title" required class="w-full rounded-lg border border-slate-300 px-3 py-2">
+      <button class="bg-slate-900 text-white rounded-lg px-4 py-2 font-medium">Add Opportunity</button>
+    </form>
+  </div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <div class="bg-white border border-slate-200 rounded-xl p-5">
+    <h2 class="text-sm font-semibold mb-3">Risks ({{ risks|length }})</h2>
+    <ul class="divide-y divide-slate-100 text-sm">{% for r in risks %}<li class="py-2 flex justify-between"><span><span class="font-mono text-xs text-slate-500 mr-1">{{ r.code }}</span> {{ r.title }}</span><span class="text-xs px-2 py-0.5 rounded bg-slate-100">{{ r.get_status_display }}</span></li>{% empty %}<li class="py-2 text-slate-400">No risks registered.</li>{% endfor %}</ul>
+  </div>
+  <div class="bg-white border border-slate-200 rounded-xl p-5">
+    <h2 class="text-sm font-semibold mb-3">Opportunities ({{ opportunities|length }})</h2>
+    <ul class="divide-y divide-slate-100 text-sm">{% for o in opportunities %}<li class="py-2 flex justify-between"><span><span class="font-mono text-xs text-slate-500 mr-1">{{ o.code }}</span> {{ o.title }}</span><span class="text-xs px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">{{ o.get_status_display }}</span></li>{% empty %}<li class="py-2 text-slate-400">No opportunities registered.</li>{% endfor %}</ul>
+  </div>
+</div>
+{% endblock %}

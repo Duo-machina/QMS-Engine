@@ -1,0 +1,297 @@
+pack:
+  code: iso-14001
+  edition: "2026"
+  publisher: ISO
+  pack_version: "1.0.0"
+  language: en
+  published_on: "2026-04-01"
+  copyright_notice: "Original explanatory guidance and audit prompts authored for QMS Engine (Apache 2.0). Does not reproduce ISO standard text."
+
+framework:
+  name: Environmental Management System
+  identifier: ISO 14001
+  description: "Framework structure aligned with ISO 14001:2026 Clauses 4–10 covering environmental aspects, compliance obligations, operational impacts, and continual improvement."
+
+clauses:
+  - number: "4"
+    title: Context of the organization
+    children:
+      - number: "4.1"
+        title: Understanding the organization and its context
+        requirements:
+          - code: "4.1"
+            title: Environmental context and climate factors
+            type: requirement
+            interpretation: "Identify internal and external environmental conditions affecting or affected by the organization, including climate change impacts."
+            audit_questions:
+              - question: "How does the organization evaluate environmental and climate-related factors affecting operations?"
+                question_type: document_review
+                expected_evidence: "EMS context analysis."
+      - number: "4.2"
+        title: Interested parties and compliance obligations
+        requirements:
+          - code: "4.2"
+            title: Environmental interested parties
+            type: requirement
+            interpretation: "Identify relevant stakeholders and capture which environmental expectations become compliance obligations."
+            audit_questions:
+              - question: "Are environmental stakeholder expectations and regulatory obligations documented and reviewed?"
+                question_type: document_review
+                expected_evidence: "Stakeholder and obligations register."
+      - number: "4.3"
+        title: Scope of the EMS
+        requirements:
+          - code: "4.3"
+            title: Environmental management scope
+            type: requirement
+            interpretation: "Define physical, organizational, and lifecycle boundaries covered by the EMS."
+            audit_questions:
+              - question: "Is the EMS scope clearly documented and reflective of all covered facilities and services?"
+                question_type: document_review
+                expected_evidence: "EMS scope statement."
+      - number: "4.4"
+        title: Environmental management system
+        requirements:
+          - code: "4.4"
+            title: EMS processes and interactions
+            type: requirement
+            interpretation: "Establish and continually improve processes needed to achieve intended environmental outcomes."
+            audit_questions:
+              - question: "Are EMS processes integrated into core operational workflows?"
+                question_type: process_effectiveness
+                expected_evidence: "Process map and owner assignments."
+
+  - number: "5"
+    title: Leadership
+    children:
+      - number: "5.1"
+        title: Leadership and commitment
+        requirements:
+          - code: "5.1"
+            title: Leadership environmental accountability
+            type: requirement
+            interpretation: "Demonstrate executive accountability for environmental performance and integration into business strategy."
+            audit_questions:
+              - question: "How does leadership support environmental objectives and allocate necessary resources?"
+                question_type: interview
+                expected_evidence: "Leadership communications and review minutes."
+      - number: "5.2"
+        title: Environmental policy
+        requirements:
+          - code: "5.2"
+            title: Environmental policy commitments
+            type: requirement
+            interpretation: "Maintain an approved policy committing to environmental protection, compliance obligations, and continual improvement."
+            audit_questions:
+              - question: "Is the environmental policy published, communicated, and periodically reviewed?"
+                question_type: document_review
+                expected_evidence: "Approved environmental policy."
+      - number: "5.3"
+        title: Organizational roles, responsibilities and authorities
+        requirements:
+          - code: "5.3"
+            title: Environmental role assignments
+            type: requirement
+            interpretation: "Assign clear accountability for EMS conformance, compliance monitoring, and performance reporting."
+            audit_questions:
+              - question: "Are environmental management responsibilities formally assigned and communicated?"
+                question_type: document_review
+                expected_evidence: "Role matrix."
+
+  - number: "6"
+    title: Planning
+    children:
+      - number: "6.1"
+        title: Actions to address risks, opportunities and aspects
+        requirements:
+          - code: "6.1.2"
+            title: Environmental aspects and impacts
+            type: requirement
+            interpretation: "Identify environmental aspects (e.g., cloud hosting energy, travel, e-waste) and evaluate significance across the lifecycle."
+            audit_questions:
+              - question: "Are significant environmental aspects identified with clear significance criteria?"
+                question_type: sampling
+                expected_evidence: "Environmental aspects & impacts register."
+          - code: "6.1.3"
+            title: Compliance obligations
+            type: requirement
+            interpretation: "Maintain access to applicable environmental laws, regulations, and voluntary commitments."
+            audit_questions:
+              - question: "How are applicable environmental legal and voluntary obligations tracked and updated?"
+                question_type: document_review
+                expected_evidence: "Legal and compliance obligations register."
+          - code: "6.1.4"
+            title: Environmental risk and opportunity planning
+            type: requirement
+            interpretation: "Plan proportionate actions for significant aspects, compliance obligations, and environmental risks/opportunities."
+            audit_questions:
+              - question: "Are action plans linked to significant environmental aspects and risks?"
+                question_type: document_review
+                expected_evidence: "Environmental risk & opportunity register."
+      - number: "6.2"
+        title: Environmental objectives
+        requirements:
+          - code: "6.2"
+            title: Measurable environmental objectives
+            type: requirement
+            interpretation: "Set measurable environmental objectives (e.g., energy efficiency, waste reduction) with owners, targets, and timelines."
+            audit_questions:
+              - question: "Do environmental objectives define measurable targets, owners, and tracking metrics?"
+                question_type: measurement
+                expected_evidence: "Environmental objectives register."
+
+  - number: "7"
+    title: Support
+    children:
+      - number: "7.1"
+        title: Resources
+        requirements:
+          - code: "7.1"
+            title: EMS resources
+            type: requirement
+            interpretation: "Provide resources required to establish, operate, and improve the EMS."
+            audit_questions:
+              - question: "Are adequate resources budgeted for environmental monitoring and initiatives?"
+                question_type: interview
+                expected_evidence: "Resource planning records."
+      - number: "7.2"
+        title: Competence
+        requirements:
+          - code: "7.2"
+            title: Environmental competence
+            type: requirement
+            interpretation: "Ensure personnel performing environmentally significant roles are competent and trained."
+            audit_questions:
+              - question: "Are training records retained for roles affecting significant environmental aspects?"
+                question_type: sampling
+                expected_evidence: "Training records."
+      - number: "7.3"
+        title: Awareness
+        requirements:
+          - code: "7.3"
+            title: Environmental awareness
+            type: requirement
+            interpretation: "Ensure personnel understand the environmental policy, significant aspects, and implications of nonconformance."
+            audit_questions:
+              - question: "Can personnel describe how their work affects environmental objectives?"
+                question_type: interview
+                expected_evidence: "Interview records."
+      - number: "7.4"
+        title: Communication
+        requirements:
+          - code: "7.4"
+            title: Internal and external environmental communication
+            type: requirement
+            interpretation: "Define reliable internal and external environmental reporting and stakeholder communication processes."
+            audit_questions:
+              - question: "Are external environmental reporting obligations defined and tracked?"
+                question_type: document_review
+                expected_evidence: "Communication matrix."
+      - number: "7.5"
+        title: Documented information
+        requirements:
+          - code: "7.5"
+            title: Control of EMS documented information
+            type: requirement
+            interpretation: "Control approval, versioning, retention, and accessibility of EMS documents and records."
+            audit_questions:
+              - question: "Are EMS records protected, versioned, and retrievable for audit verification?"
+                question_type: sampling
+                expected_evidence: "Controlled document register."
+
+  - number: "8"
+    title: Operation
+    children:
+      - number: "8.1"
+        title: Operational planning and control
+        requirements:
+          - code: "8.1"
+            title: Operational environmental controls
+            type: requirement
+            interpretation: "Establish operational controls for significant aspects including procurement, hosting infrastructure, and disposal."
+            audit_questions:
+              - question: "Are operational controls defined and followed for significant environmental aspects?"
+                question_type: sampling
+                expected_evidence: "Procurement and operations records."
+      - number: "8.2"
+        title: Emergency preparedness and response
+        requirements:
+          - code: "8.2"
+            title: Environmental emergency readiness
+            type: requirement
+            interpretation: "Prepare for and periodically test response procedures for potential environmental incidents."
+            audit_questions:
+              - question: "Are environmental emergency response plans documented and periodically tested?"
+                question_type: document_review
+                expected_evidence: "Emergency plan and drill records."
+
+  - number: "9"
+    title: Performance evaluation
+    children:
+      - number: "9.1"
+        title: Monitoring, measurement, analysis and evaluation
+        requirements:
+          - code: "9.1.1"
+            title: Environmental performance monitoring
+            type: requirement
+            interpretation: "Monitor and analyze key environmental metrics (e.g., energy consumption, carbon intensity, waste)."
+            audit_questions:
+              - question: "Are key environmental indicators measured and reviewed on a regular schedule?"
+                question_type: measurement
+                expected_evidence: "Energy/hosting footprint reports."
+          - code: "9.1.2"
+            title: Evaluation of compliance
+            type: requirement
+            interpretation: "Periodically evaluate fulfillment of applicable environmental compliance obligations."
+            audit_questions:
+              - question: "Is there documented evidence of periodic environmental compliance evaluation?"
+                question_type: document_review
+                expected_evidence: "Compliance evaluation log."
+      - number: "9.2"
+        title: Internal audit
+        requirements:
+          - code: "9.2"
+            title: EMS internal audit
+            type: requirement
+            interpretation: "Conduct independent internal audits to assess EMS conformance and performance."
+            audit_questions:
+              - question: "Are EMS internal audits scheduled and performed by independent auditors?"
+                question_type: document_review
+                expected_evidence: "Audit programme and reports."
+      - number: "9.3"
+        title: Management review
+        requirements:
+          - code: "9.3"
+            title: EMS management review
+            type: requirement
+            interpretation: "Evaluate EMS suitability, adequacy, compliance status, and environmental performance with leadership."
+            audit_questions:
+              - question: "Are environmental inputs and action decisions documented in management review minutes?"
+                question_type: document_review
+                expected_evidence: "Management review records."
+
+  - number: "10"
+    title: Improvement
+    children:
+      - number: "10.1"
+        title: Continual improvement
+        requirements:
+          - code: "10.1"
+            title: Continual environmental improvement
+            type: requirement
+            interpretation: "Drive ongoing enhancement of environmental performance based on monitoring and reviews."
+            audit_questions:
+              - question: "What actions were taken to reduce environmental impacts over the past review cycle?"
+                question_type: interview
+                expected_evidence: "Improvement tracker."
+      - number: "10.2"
+        title: Nonconformity and corrective action
+        requirements:
+          - code: "10.2"
+            title: Environmental nonconformities and CAPA
+            type: requirement
+            interpretation: "Address environmental nonconformities, investigate root causes, execute corrective actions, and verify effectiveness."
+            audit_questions:
+              - question: "Are environmental nonconformities tracked through root-cause analysis and verified closure?"
+                question_type: sampling
+                expected_evidence: "CAPA records."

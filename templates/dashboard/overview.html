@@ -1,0 +1,79 @@
+{% extends "base/base.html" %}
+{% block breadcrumb %}Overview{% endblock %}
+{% block content %}
+<div class="mb-6">
+  <h1 class="text-2xl font-semibold text-slate-900">Operational Overview</h1>
+  <p class="text-sm text-slate-500 mt-0.5">Live counts derived directly from management-system records.</p>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+  <div class="bg-white border border-slate-200 rounded-xl p-4">
+    <div class="text-xs text-slate-500 uppercase tracking-wide">Installed Frameworks</div>
+    <div class="text-2xl font-semibold mt-1">{{ counts.installed_frameworks }}</div>
+  </div>
+  <div class="bg-white border border-slate-200 rounded-xl p-4">
+    <div class="text-xs text-slate-500 uppercase tracking-wide">Documents in Review</div>
+    <div class="text-2xl font-semibold mt-1">{{ counts.documents_in_review }}</div>
+  </div>
+  <div class="bg-white border border-slate-200 rounded-xl p-4">
+    <div class="text-xs text-slate-500 uppercase tracking-wide">Evidence Pending Review</div>
+    <div class="text-2xl font-semibold mt-1">{{ counts.evidence_pending_review }}</div>
+  </div>
+  <div class="bg-white border border-slate-200 rounded-xl p-4">
+    <div class="text-xs text-slate-500 uppercase tracking-wide">Evidence Expiring (30d)</div>
+    <div class="text-2xl font-semibold mt-1">{{ counts.evidence_expiring_soon }}</div>
+  </div>
+  <div class="bg-white border border-slate-200 rounded-xl p-4">
+    <div class="text-xs text-slate-500 uppercase tracking-wide">Open Risks</div>
+    <div class="text-2xl font-semibold mt-1">{{ counts.open_risks }}</div>
+  </div>
+  <div class="bg-white border border-slate-200 rounded-xl p-4">
+    <div class="text-xs text-slate-500 uppercase tracking-wide">Audits in Progress</div>
+    <div class="text-2xl font-semibold mt-1">{{ counts.audits_in_progress }}</div>
+  </div>
+  <div class="bg-white border border-slate-200 rounded-xl p-4">
+    <div class="text-xs text-slate-500 uppercase tracking-wide">Recorded Findings</div>
+    <div class="text-2xl font-semibold mt-1">{{ counts.open_findings }}</div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <div class="bg-white border border-slate-200 rounded-xl p-5">
+    <h2 class="text-sm font-semibold mb-3">Upcoming &amp; Active Audits</h2>
+    <div class="divide-y divide-slate-100 text-sm">
+      {% for a in active_audits %}
+        <div class="py-2.5 flex items-center justify-between">
+          <a href="{% url 'audit-workspace' a.pk %}" class="font-medium text-slate-900 hover:underline">{{ a.audit_code }} — {{ a.title }}</a>
+          <span class="px-2 py-0.5 text-xs rounded bg-blue-50 text-blue-700">{{ a.get_status_display }}</span>
+        </div>
+      {% empty %}
+        {% for a in upcoming_audits %}
+          <div class="py-2.5 flex items-center justify-between">
+            <a href="{% url 'audit-workspace' a.pk %}" class="font-medium text-slate-900 hover:underline">{{ a.audit_code }} — {{ a.title }}</a>
+            <span class="px-2 py-0.5 text-xs rounded bg-slate-100 text-slate-700">{{ a.get_status_display }}</span>
+          </div>
+        {% empty %}
+          <p class="text-slate-500 text-sm py-3">No scheduled audits yet.</p>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="bg-white border border-slate-200 rounded-xl p-5">
+    <h2 class="text-sm font-semibold mb-3">Recent Audit Trail Events</h2>
+    <div class="divide-y divide-slate-100 text-xs">
+      {% for ev in recent_events %}
+        <div class="py-2 flex items-center justify-between gap-2">
+          <div>
+            <span class="font-mono font-medium text-slate-800">{{ ev.action }}</span>
+            <span class="text-slate-500">· {{ ev.actor.email|default:"system" }}</span>
+          </div>
+          <span class="text-slate-400 whitespace-nowrap">{{ ev.timestamp|date:"Y-m-d H:i" }}</span>
+        </div>
+      {% empty %}
+        <p class="text-slate-500 text-sm py-3">No events recorded yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

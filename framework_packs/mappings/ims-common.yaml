@@ -1,0 +1,113 @@
+mappings:
+  - source_framework: iso-9001
+    source_edition: "2026"
+    source_code: "4.1"
+    target_framework: iso-27001
+    target_edition: "2022"
+    target_code: "4.1"
+    relationship_type: equivalent
+    rationale: "Shared organizational context analysis across QMS and ISMS."
+  - source_framework: iso-9001
+    source_edition: "2026"
+    source_code: "4.1"
+    target_framework: iso-14001
+    target_edition: "2026"
+    target_code: "4.1"
+    relationship_type: equivalent
+    rationale: "Shared organizational context analysis across QMS and EMS."
+  - source_framework: iso-9001
+    source_edition: "2026"
+    source_code: "4.2"
+    target_framework: iso-27001
+    target_edition: "2022"
+    target_code: "4.2"
+    relationship_type: equivalent
+    rationale: "Shared interested-party identification process."
+  - source_framework: iso-9001
+    source_edition: "2026"
+    source_code: "4.2"
+    target_framework: iso-14001
+    target_edition: "2026"
+    target_code: "4.2"
+    relationship_type: equivalent
+    rationale: "Shared interested-party identification process."
+  - source_framework: iso-9001
+    source_edition: "2026"
+    source_code: "7.2"
+    target_framework: iso-27001
+    target_edition: "2022"
+    target_code: "7.2"
+    relationship_type: equivalent
+    rationale: "Shared competence and training management."
+  - source_framework: iso-9001
+    source_edition: "2026"
+    source_code: "7.2"
+    target_framework: iso-14001
+    target_edition: "2026"
+    target_code: "7.2"
+    relationship_type: equivalent
+    rationale: "Shared competence and training management."
+  - source_framework: iso-9001
+    source_edition: "2026"
+    source_code: "7.5"
+    target_framework: iso-27001
+    target_edition: "2022"
+    target_code: "7.5"
+    relationship_type: equivalent
+    rationale: "Shared controlled document and record management."
+  - source_framework: iso-9001
+    source_edition: "2026"
+    source_code: "7.5"
+    target_framework: iso-14001
+    target_edition: "2026"
+    target_code: "7.5"
+    relationship_type: equivalent
+    rationale: "Shared controlled document and record management."
+  - source_framework: iso-9001
+    source_edition: "2026"
+    source_code: "9.2"
+    target_framework: iso-27001
+    target_edition: "2022"
+    target_code: "9.2"
+    relationship_type: equivalent
+    rationale: "Integrated internal audit programme covers QMS and ISMS."
+  - source_framework: iso-9001
+    source_edition: "2026"
+    source_code: "9.2"
+    target_framework: iso-14001
+    target_edition: "2026"
+    target_code: "9.2"
+    relationship_type: equivalent
+    rationale: "Integrated internal audit programme covers QMS and EMS."
+  - source_framework: iso-9001
+    source_edition: "2026"
+    source_code: "9.3"
+    target_framework: iso-27001
+    target_edition: "2022"
+    target_code: "9.3"
+    relationship_type: equivalent
+    rationale: "Integrated management review covers quality and security inputs."
+  - source_framework: iso-9001
+    source_edition: "2026"
+    source_code: "9.3"
+    target_framework: iso-14001
+    target_edition: "2026"
+    target_code: "9.3"
+    relationship_type: equivalent
+    rationale: "Integrated management review covers quality and environmental inputs."
+  - source_framework: iso-9001
+    source_edition: "2026"
+    source_code: "10.2"
+    target_framework: iso-27001
+    target_edition: "2022"
+    target_code: "10.2"
+    relationship_type: equivalent
+    rationale: "Shared nonconformity and corrective action workflow."
+  - source_framework: iso-9001
+    source_edition: "2026"
+    source_code: "10.2"
+    target_framework: iso-14001
+    target_edition: "2026"
+    target_code: "10.2"
+    relationship_type: equivalent
+    rationale: "Shared nonconformity and corrective action workflow."

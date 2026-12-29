@@ -1,0 +1,32 @@
+{% extends "base/base.html" %}
+{% block breadcrumb %}Organization{% endblock %}
+{% block content %}
+<h1 class="text-xl font-semibold mb-6">Organization Structure</h1>
+<div class="bg-white border border-slate-200 rounded-xl p-5 mb-6">
+  <h2 class="text-sm font-semibold text-slate-700 mb-2">Organization Profile</h2>
+  {% if org %}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+      <div><span class="text-slate-500">Name:</span> <span class="font-medium">{{ org.name }}</span></div>
+      <div><span class="text-slate-500">Timezone:</span> {{ org.timezone }}</div>
+      <div><span class="text-slate-500">Status:</span> {{ org.get_status_display }}</div>
+    </div>
+    {% if org.scope_statement %}<p class="text-sm text-slate-600 mt-3">{{ org.scope_statement }}</p>{% endif %}
+  {% else %}
+    <p class="text-sm text-slate-500">No organization profile configured yet. Add one in Django admin or via API.</p>
+  {% endif %}
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <div class="bg-white border border-slate-200 rounded-xl p-5">
+    <h2 class="text-sm font-semibold mb-3">Departments ({{ departments|length }})</h2>
+    <ul class="divide-y divide-slate-100 text-sm">
+      {% for d in departments %}<li class="py-2"><span class="font-mono text-xs text-slate-500 mr-2">{{ d.code }}</span>{{ d.name }}</li>{% empty %}<li class="py-2 text-slate-400">None configured.</li>{% endfor %}
+    </ul>
+  </div>
+  <div class="bg-white border border-slate-200 rounded-xl p-5">
+    <h2 class="text-sm font-semibold mb-3">Locations ({{ locations|length }})</h2>
+    <ul class="divide-y divide-slate-100 text-sm">
+      {% for l in locations %}<li class="py-2">{{ l.name }}</li>{% empty %}<li class="py-2 text-slate-400">None configured.</li>{% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

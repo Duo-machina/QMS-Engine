@@ -1,0 +1,36 @@
+{% extends "base/base.html" %}
+{% block breadcrumb %}<a href="{% url 'frameworks-list' %}" class="hover:underline">Frameworks</a> / {{ requirement.requirement_code }}{% endblock %}
+{% block content %}
+<div class="bg-white border border-slate-200 rounded-xl p-6 mb-6">
+  <div class="text-xs font-mono text-slate-500">{{ requirement.edition.framework.name }} ({{ requirement.edition.edition }}) · Clause {{ requirement.clause.clause_number }}</div>
+  <h1 class="text-xl font-semibold mt-1">{{ requirement.requirement_code }} — {{ requirement.title }}</h1>
+  <span class="inline-block mt-2 px-2 py-0.5 text-xs rounded bg-slate-100 text-slate-700">{{ requirement.get_requirement_type_display }}</span>
+  <p class="text-sm text-slate-700 mt-4 leading-relaxed">{{ requirement.interpretation }}</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <div class="bg-white border border-slate-200 rounded-xl p-5">
+    <h2 class="text-sm font-semibold mb-3">Audit Question Templates</h2>
+    <div class="space-y-3 text-sm">
+      {% for q in requirement.question_templates.all %}
+        <div class="border border-slate-100 rounded-lg p-3 bg-slate-50">
+          <div class="font-medium text-slate-800">{{ q.question }}</div>
+          {% if q.expected_evidence %}<div class="text-xs text-slate-500 mt-1">Expected evidence: {{ q.expected_evidence }}</div>{% endif %}
+        </div>
+      {% empty %}
+        <p class="text-slate-400 text-sm">No question templates defined.</p>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="bg-white border border-slate-200 rounded-xl p-5">
+    <h2 class="text-sm font-semibold mb-3">Cross-Framework Mappings</h2>
+    <ul class="divide-y divide-slate-100 text-sm">
+      {% for rel in requirement.outgoing_relationships.all %}
+        <li class="py-2">{{ rel.get_relationship_type_display }} → <a href="{% url 'requirement-detail' rel.target_requirement.pk %}" class="font-medium hover:underline">{{ rel.target_requirement.edition.framework.code }} {{ rel.target_requirement.requirement_code }}</a></li>
+      {% endfor %}
+      {% for rel in requirement.incoming_relationships.all %}
+        <li class="py-2">{{ rel.get_relationship_type_display }} ← <a href="{% url 'requirement-detail' rel.source_requirement.pk %}" class="font-medium hover:underline">{{ rel.source_requirement.edition.framework.code }} {{ rel.source_requirement.requirement_code }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

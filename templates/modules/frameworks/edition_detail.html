@@ -1,0 +1,33 @@
+{% extends "base/base.html" %}
+{% block breadcrumb %}<a href="{% url 'frameworks-list' %}" class="hover:underline">Frameworks</a> / {{ edition.framework.name }} ({{ edition.edition }}){% endblock %}
+{% block content %}
+<div class="mb-6">
+  <h1 class="text-xl font-semibold">{{ edition.framework.name }} — Edition {{ edition.edition }}</h1>
+  <p class="text-xs text-slate-500 mt-1">Pack v{{ edition.pack_version }} · Immutable: {{ edition.is_immutable|yesno:"Yes,No" }}</p>
+</div>
+<div class="space-y-4">
+  {% for clause in top_clauses %}
+    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 font-semibold text-sm">
+        Clause {{ clause.clause_number }} — {{ clause.title }}
+      </div>
+      <div class="divide-y divide-slate-100">
+        {% for child in clause.children.all %}
+          <div class="px-5 py-3">
+            <div class="text-sm font-medium text-slate-800">{{ child.clause_number }} {{ child.title }}</div>
+            <div class="mt-2 space-y-1.5 pl-4">
+              {% for req in child.requirements.all %}
+                <a href="{% url 'requirement-detail' req.pk %}" class="block text-sm text-slate-600 hover:text-slate-900 hover:underline">
+                  <span class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded mr-1.5">{{ req.requirement_code }}</span>
+                  {{ req.title }}
+                  <span class="text-xs text-slate-400 ml-1">({{ req.get_requirement_type_display }})</span>
+                </a>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

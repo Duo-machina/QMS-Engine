@@ -1,0 +1,74 @@
+[project]
+name = "qms-engine"
+version = "0.1.0"
+description = "Open-source Integrated Management System (IMS) and Internal Audit Engine aligned with ISO 9001:2026, ISO/IEC 27001:2022 (+Amd 1:2024), and ISO 14001:2026."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.13"
+dependencies = [
+    "django>=5.2,<5.3",
+    "djangorestframework>=3.15,<3.17",
+    "drf-spectacular>=0.28,<1.0",
+    "django-filter>=24.3,<26.0",
+    "django-htmx>=1.21,<2.0",
+    "django-storages[s3]>=1.14,<2.0",
+    "boto3>=1.35,<2.0",
+    "psycopg[binary]>=3.2,<4.0",
+    "celery[redis]>=5.4,<6.0",
+    "redis>=5.2,<7.0",
+    "whitenoise>=6.8,<7.0",
+    "gunicorn>=23.0,<24.0",
+    "pyyaml>=6.0.2,<7.0",
+    "jsonschema>=4.23,<5.0",
+    "python-decouple>=3.8,<4.0",
+    "dj-database-url>=2.3,<3.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9.0",
+    "pytest-django>=4.9,<5.0",
+    "pytest-cov>=6.0,<7.0",
+    "factory-boy>=3.3,<4.0",
+    "ruff>=0.9,<1.0",
+    "mypy>=1.14,<2.0",
+    "django-stubs>=5.1,<6.0",
+    "djangorestframework-stubs>=3.15,<4.0",
+    "types-PyYAML>=6.0.12,<7.0",
+    "types-jsonschema>=4.23,<5.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["backend", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "DJ", "S"]
+ignore = ["S101", "DJ001", "B904"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/migrations/*.py" = ["E501", "I001", "DJ"]
+"tests/**/*.py" = ["S105", "S106"]
+"**/settings/*.py" = ["S105", "E501"]
+
+[tool.mypy]
+python_version = "3.13"
+mypy_path = "backend"
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true
+exclude = ["migrations/"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+pythonpath = ["backend"]
+testpaths = ["tests"]
+addopts = "-q --tb=short"

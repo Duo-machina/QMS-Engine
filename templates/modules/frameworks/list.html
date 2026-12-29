@@ -1,0 +1,29 @@
+{% extends "base/base.html" %}
+{% block breadcrumb %}Frameworks &amp; Standards{% endblock %}
+{% block content %}
+<div class="mb-6">
+  <h1 class="text-xl font-semibold">Frameworks Registry</h1>
+  <p class="text-sm text-slate-500">Standards are installed as immutable, versioned YAML packs with original implementation guidance.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+  {% for fw in frameworks %}
+    <div class="bg-white border border-slate-200 rounded-xl p-5">
+      <div class="text-xs font-mono text-slate-500 uppercase">{{ fw.code }}</div>
+      <h2 class="text-lg font-semibold mt-1">{{ fw.name }}</h2>
+      <p class="text-sm text-slate-600 mt-1">{{ fw.description }}</p>
+      <div class="mt-4 space-y-2">
+        {% for ed in fw.editions.all %}
+          <a href="{% url 'framework-edition-detail' ed.pk %}" class="flex items-center justify-between px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-sm">
+            <span>Edition {{ ed.edition }} <span class="text-xs text-slate-400">v{{ ed.pack_version }}</span></span>
+            <span class="px-2 py-0.5 text-xs rounded bg-emerald-50 text-emerald-700">{{ ed.get_status_display }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-span-3 bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-500">
+      No framework packs imported yet. Run <code>python backend/manage.py import_framework_pack &lt;pack.yaml&gt; --install</code>.
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

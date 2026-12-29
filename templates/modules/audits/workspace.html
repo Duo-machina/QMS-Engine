@@ -1,0 +1,151 @@
+{% extends "base/base.html" %}
+{% block breadcrumb %}<a href="{% url 'audits-list' %}" class="hover:underline">Internal Audits</a> / {{ audit.audit_code }}{% endblock %}
+{% block content %}
+<div class="bg-white border border-slate-200 rounded-xl p-6 mb-5 flex justify-between items-start">
+  <div>
+    <div class="text-xs font-mono text-slate-500">{{ audit.audit_code }} · {{ audit.programme.name }}</div>
+    <h1 class="text-xl font-semibold mt-1">{{ audit.title }}</h1>
+    <div class="text-xs text-slate-500 mt-1">Lead Auditor: {{ audit.lead_auditor.email }} · Planned: {{ audit.planned_start|date:"Y-m-d" }} – {{ audit.planned_end|date:"Y-m-d" }}</div>
+  </div>
+  <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-800">{{ audit.get_status_display }}</span>
+</div>
+
+<div class="flex flex-wrap gap-2 border-b border-slate-200 mb-5 text-sm">
+  <a href="?tab=overview" class="px-3 py-2 border-b-2 {% if active_tab == 'overview' %}border-slate-900 font-medium{% else %}border-transparent text-slate-500{% endif %}">Overview</a>
+  <a href="?tab=scope" class="px-3 py-2 border-b-2 {% if active_tab == 'scope' %}border-slate-900 font-medium{% else %}border-transparent text-slate-500{% endif %}">Scope &amp; Criteria</a>
+  <a href="?tab=team" class="px-3 py-2 border-b-2 {% if active_tab == 'team' %}border-slate-900 font-medium{% else %}border-transparent text-slate-500{% endif %}">Team &amp; Independence</a>
+  <a href="?tab=checklist" class="px-3 py-2 border-b-2 {% if active_tab == 'checklist' %}border-slate-900 font-medium{% else %}border-transparent text-slate-500{% endif %}">Checklist</a>
+  <a href="?tab=observations" class="px-3 py-2 border-b-2 {% if active_tab == 'observations' %}border-slate-900 font-medium{% else %}border-transparent text-slate-500{% endif %}">Observations</a>
+  <a href="?tab=findings" class="px-3 py-2 border-b-2 {% if active_tab == 'findings' %}border-slate-900 font-medium{% else %}border-transparent text-slate-500{% endif %}">Findings ({{ audit.findings.count }})</a>
+  <a href="?tab=report" class="px-3 py-2 border-b-2 {% if active_tab == 'report' %}border-slate-900 font-medium{% else %}border-transparent text-slate-500{% endif %}">Report</a>
+</div>
+
+{% if active_tab == 'overview' %}
+<div class="bg-white border border-slate-200 rounded-xl p-5">
+  <h2 class="text-sm font-semibold mb-3">Lifecycle Controls</h2>
+  <div class="flex flex-wrap gap-2">
+    {% if audit.status == 'draft' %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="approve_plan"><button class="px-3 py-1.5 bg-slate-900 text-white rounded-lg text-sm">Approve Plan</button></form>{% endif %}
+    {% if audit.status == 'planned' %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="begin_preparation"><button class="px-3 py-1.5 bg-slate-800 text-white rounded-lg text-sm">Begin Preparation</button></form>{% endif %}
+    {% if audit.status == 'planned' or audit.status == 'in_preparation' %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="start_audit"><button class="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-sm">Start Audit</button></form>{% endif %}
+    {% if audit.status == 'in_progress' %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="submit_results"><button class="px-3 py-1.5 bg-amber-600 text-white rounded-lg text-sm">Submit Results</button></form>{% endif %}
+    {% if audit.status == 'findings_review' %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="validate_findings"><button class="px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-sm">Validate Findings</button></form>{% endif %}
+    {% if audit.status == 'issued' %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="close_audit"><button class="px-3 py-1.5 bg-slate-900 text-white rounded-lg text-sm">Close Audit</button></form>{% endif %}
+  </div>
+</div>
+
+{% elif active_tab == 'scope' %}
+<div class="bg-white border border-slate-200 rounded-xl p-5">
+  <h2 class="text-sm font-semibold mb-3">Audit Criteria (Requirements)</h2>
+  <form method="post" class="flex gap-2 mb-4 text-sm">
+    {% csrf_token %}<input type="hidden" name="action" value="add_criterion">
+    <select name="requirement_id" class="border rounded-lg px-3 py-2 flex-1">
+      {% for req in requirements %}<option value="{{ req.id }}">{{ req.edition.framework.code }} {{ req.requirement_code }} — {{ req.title }}</option>{% endfor %}
+    </select>
+    <button class="px-4 py-2 bg-slate-900 text-white rounded-lg">Add Criterion</button>
+  </form>
+  <ul class="divide-y divide-slate-100 text-sm">
+    {% for c in audit.criteria.all %}<li class="py-2">{{ c.requirement.edition.framework.code }} {{ c.requirement.requirement_code }} — {{ c.requirement.title }}</li>{% empty %}<li class="py-2 text-slate-400">No criteria added yet.</li>{% endfor %}
+  </ul>
+</div>
+
+{% elif active_tab == 'team' %}
+<div class="bg-white border border-slate-200 rounded-xl p-5">
+  <h2 class="text-sm font-semibold mb-3">Audit Team &amp; Independence Declarations</h2>
+  <div class="space-y-3 mb-5">
+    {% for a in audit.assignments.all %}
+      <div class="border border-slate-200 rounded-lg p-3 flex flex-wrap justify-between items-center gap-3 text-sm">
+        <div>
+          <span class="font-medium">{{ a.user.email }}</span>
+          <span class="text-xs px-2 py-0.5 rounded bg-slate-100 ml-1">{{ a.get_role_display }}</span>
+          {% if a.declaration %}<span class="text-xs px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 ml-1">Declared</span>{% else %}<span class="text-xs px-2 py-0.5 rounded bg-amber-50 text-amber-700 ml-1">Pending Declaration</span>{% endif %}
+        </div>
+        {% if not a.declaration %}
+          <form method="post" class="flex items-center gap-2 text-xs">
+            {% csrf_token %}<input type="hidden" name="action" value="declare_independence"><input type="hidden" name="assignment_id" value="{{ a.id }}">
+            <label class="flex items-center gap-1"><input type="checkbox" name="no_conflict_confirmed" checked> No conflict</label>
+            <button class="px-2.5 py-1 bg-slate-900 text-white rounded">Submit</button>
+          </form>
+        {% endif %}
+      </div>
+    {% empty %}<p class="text-sm text-slate-400">No auditors assigned yet.</p>{% endfor %}
+  </div>
+</div>
+
+{% elif active_tab == 'checklist' %}
+<div class="bg-white border border-slate-200 rounded-xl p-5">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-sm font-semibold">Audit Checklist</h2>
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="generate_checklist"><button class="px-3 py-1.5 bg-slate-900 text-white rounded-lg text-xs">Generate from Criteria</button></form>
+  </div>
+  {% if checklist %}
+    <div class="space-y-4">
+      {% for q in checklist.questions.all %}
+        <div class="border border-slate-200 rounded-lg p-4 text-sm">
+          <div class="font-medium">{{ q.sequence }}. {{ q.question }}</div>
+          {% if q.expected_evidence %}<div class="text-xs text-slate-500 mt-1">Expected evidence: {{ q.expected_evidence }}</div>{% endif %}
+          {% if audit.status == 'in_progress' %}
+          <form method="post" class="mt-3 grid grid-cols-1 md:grid-cols-4 gap-2 text-xs">
+            {% csrf_token %}<input type="hidden" name="action" value="record_response"><input type="hidden" name="question_id" value="{{ q.id }}">
+            <select name="result" class="border rounded px-2 py-1.5">{% for k, v in response_choices %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+            <input name="response_notes" placeholder="Auditor notes" class="border rounded px-2 py-1.5 md:col-span-2">
+            <button class="bg-slate-800 text-white rounded px-3 py-1.5">Save Response</button>
+          </form>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}<p class="text-sm text-slate-400">No checklist generated yet.</p>{% endif %}
+</div>
+
+{% elif active_tab == 'observations' %}
+<div class="bg-white border border-slate-200 rounded-xl p-5">
+  <h2 class="text-sm font-semibold mb-3">Observations</h2>
+  <form method="post" class="flex flex-wrap gap-2 mb-4 text-sm">
+    {% csrf_token %}<input type="hidden" name="action" value="record_observation">
+    <input name="description" placeholder="Record objective observation" required class="border rounded-lg px-3 py-2 flex-1">
+    <button class="px-4 py-2 bg-slate-900 text-white rounded-lg">Add</button>
+  </form>
+  <ul class="divide-y divide-slate-100 text-sm">{% for o in audit.observations.all %}<li class="py-2">{{ o.description }}</li>{% empty %}<li class="py-2 text-slate-400">None recorded.</li>{% endfor %}</ul>
+</div>
+
+{% elif active_tab == 'findings' %}
+<div class="bg-white border border-slate-200 rounded-xl p-5">
+  <h2 class="text-sm font-semibold mb-3">Audit Findings</h2>
+  <form method="post" class="grid grid-cols-1 md:grid-cols-4 gap-2 mb-4 text-sm">
+    {% csrf_token %}<input type="hidden" name="action" value="create_finding">
+    <input name="finding_code" placeholder="FND-001" required class="border rounded-lg px-3 py-2">
+    <input name="title" placeholder="Finding title" required class="border rounded-lg px-3 py-2">
+    <select name="classification" class="border rounded-lg px-3 py-2">{% for k, v in finding_classes %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+    <input name="description" placeholder="Objective finding description" required class="border rounded-lg px-3 py-2 md:col-span-3">
+    <button class="px-4 py-2 bg-slate-900 text-white rounded-lg">Record Finding</button>
+  </form>
+  <ul class="divide-y divide-slate-100 text-sm">
+    {% for f in audit.findings.all %}
+      <li class="py-3 flex justify-between"><span><span class="font-mono text-xs mr-1">{{ f.finding_code }}</span> <strong>{{ f.title }}</strong> — {{ f.get_classification_display }}</span><span class="text-xs px-2 py-0.5 rounded bg-slate-100">{{ f.get_status_display }}</span></li>
+    {% empty %}<li class="py-2 text-slate-400">No findings recorded.</li>{% endfor %}
+  </ul>
+</div>
+
+{% elif active_tab == 'report' %}
+<div class="bg-white border border-slate-200 rounded-xl p-5">
+  <h2 class="text-sm font-semibold mb-3">Audit Report</h2>
+  {% if audit.status == 'report_draft' %}
+    <form method="post" class="space-y-3 text-sm mb-4">
+      {% csrf_token %}<input type="hidden" name="action" value="generate_report">
+      <textarea name="executive_summary" placeholder="Executive summary" rows="3" class="w-full border rounded-lg px-3 py-2"></textarea>
+      <textarea name="conclusion" placeholder="Audit conclusion" rows="2" class="w-full border rounded-lg px-3 py-2"></textarea>
+      <button class="px-4 py-2 bg-slate-900 text-white rounded-lg">Submit Report for Review</button>
+    </form>
+  {% elif audit.status == 'report_review' %}
+    <form method="post" class="mb-4">{% csrf_token %}<input type="hidden" name="action" value="approve_report"><button class="px-4 py-2 bg-emerald-600 text-white rounded-lg text-sm">Approve &amp; Issue Immutable Report</button></form>
+  {% endif %}
+  {% for r in audit.reports.all %}
+    <div class="border border-slate-200 rounded-lg p-4 mb-3 text-sm">
+      <div class="flex justify-between font-medium"><span>Report v{{ r.version }}</span><span>{{ r.get_status_display }}{% if r.is_immutable %} · Immutable{% endif %}</span></div>
+      <p class="mt-2 text-slate-700">{{ r.executive_summary }}</p>
+      <p class="mt-1 text-slate-600">{{ r.conclusion }}</p>
+    </div>
+  {% empty %}<p class="text-sm text-slate-400">No reports drafted yet.</p>{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

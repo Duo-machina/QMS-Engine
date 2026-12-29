@@ -1,0 +1,389 @@
+pack:
+  code: iso-9001
+  edition: "2026"
+  publisher: ISO
+  pack_version: "1.0.0"
+  language: en
+  published_on: "2026-09-16"
+  copyright_notice: "Original explanatory guidance and audit prompts authored for QMS Engine (Apache 2.0). Does not reproduce ISO standard text."
+
+framework:
+  name: Quality Management System
+  identifier: ISO 9001
+  description: "Framework structure aligned with ISO 9001:2026 Clauses 4–10, including leadership, quality culture, ethics, and separate consideration of risks and opportunities."
+
+clauses:
+  - number: "4"
+    title: Context of the organization
+    children:
+      - number: "4.1"
+        title: Understanding the organization and its context
+        requirements:
+          - code: "4.1"
+            title: Organizational context analysis
+            type: requirement
+            interpretation: "Identify internal and external factors (including climate-related and technological shifts) that influence quality objectives and system effectiveness."
+            guidance:
+              - type: implementation_note
+                content: "Maintain a periodic context review covering market, regulatory, operational, and climate considerations."
+            audit_questions:
+              - question: "How does the organization identify and periodically review internal and external factors affecting quality outcomes?"
+                question_type: interview
+                audit_objective: "Verify systematic context monitoring."
+                expected_evidence: "Context analysis register, management review minutes."
+      - number: "4.2"
+        title: Interested parties and their needs
+        requirements:
+          - code: "4.2"
+            title: Interested parties register
+            type: requirement
+            interpretation: "Determine stakeholders relevant to the QMS and capture which expectations create obligations or commitments."
+            audit_questions:
+              - question: "Where are relevant interested parties and their quality-related expectations documented and kept current?"
+                question_type: document_review
+                expected_evidence: "Stakeholder register and review records."
+      - number: "4.3"
+        title: Scope of the quality management system
+        requirements:
+          - code: "4.3"
+            title: QMS scope definition
+            type: requirement
+            interpretation: "Document boundaries, covered sites/services, applicability, and any justified exclusions."
+            audit_questions:
+              - question: "Is the QMS scope documented, accessible, and justified for any non-applicable requirements?"
+                question_type: document_review
+                expected_evidence: "Controlled scope statement."
+      - number: "4.4"
+        title: Quality management system and its processes
+        requirements:
+          - code: "4.4"
+            title: Process approach and interactions
+            type: requirement
+            interpretation: "Define core and support processes, owners, inputs, outputs, sequence, interactions, and performance criteria."
+            audit_questions:
+              - question: "Are processes mapped with clear owners, inputs, outputs, KPIs, and documented interactions?"
+                question_type: process_effectiveness
+                expected_evidence: "Process register, interaction map, KPI definitions."
+
+  - number: "5"
+    title: Leadership
+    children:
+      - number: "5.1"
+        title: Leadership, commitment, quality culture and ethics
+        requirements:
+          - code: "5.1.1"
+            title: Accountability, quality culture and ethical behaviour
+            type: requirement
+            interpretation: "Demonstrate top management accountability, promotion of a healthy quality culture, ethical decision-making, and integration of QMS into business operations."
+            guidance:
+              - type: implementation_note
+                content: "ISO 9001:2026 emphasizes visible leadership commitment to quality culture and ethical conduct."
+            audit_questions:
+              - question: "What concrete evidence shows top management promoting quality culture, ethical conduct, and accountability?"
+                question_type: interview
+                expected_evidence: "Leadership communications, code of ethics, review decisions."
+          - code: "5.1.2"
+            title: Customer focus
+            type: requirement
+            interpretation: "Ensure customer requirements, satisfaction risks, and enhancement opportunities are systematically addressed."
+            audit_questions:
+              - question: "How are customer expectations translated into delivery criteria and monitored?"
+                question_type: process_effectiveness
+                expected_evidence: "Contract review records, customer feedback tracking."
+      - number: "5.2"
+        title: Quality policy
+        requirements:
+          - code: "5.2"
+            title: Establishing and communicating the quality policy
+            type: requirement
+            interpretation: "Maintain an approved, communicated quality policy aligned with organizational purpose and commitment to continual improvement."
+            audit_questions:
+              - question: "Is the quality policy approved, current, and understood by personnel?"
+                question_type: interview
+                expected_evidence: "Published policy document and communication records."
+      - number: "5.3"
+        title: Organizational roles, responsibilities and authorities
+        requirements:
+          - code: "5.3"
+            title: Assigned roles and authorities
+            type: requirement
+            interpretation: "Assign and communicate authority for QMS conformance, process performance, reporting, and integrity during changes."
+            audit_questions:
+              - question: "Are QMS roles, responsibilities, and authorities formally assigned and understood?"
+                question_type: document_review
+                expected_evidence: "Role matrix, job descriptions, org chart."
+
+  - number: "6"
+    title: Planning
+    children:
+      - number: "6.1"
+        title: Actions to address risks and opportunities
+        requirements:
+          - code: "6.1.1"
+            title: Risk identification and treatment
+            type: requirement
+            interpretation: "Assess quality-related risks that could affect intended outcomes and establish proportionate mitigation actions."
+            audit_questions:
+              - question: "Are quality risks assessed using a defined methodology with tracked treatment actions?"
+                question_type: sampling
+                expected_evidence: "Risk register, scoring methodology, treatment plans."
+          - code: "6.1.2"
+            title: Opportunity identification and pursuit
+            type: requirement
+            interpretation: "Separately capture improvement and growth opportunities, expected benefits, owners, and action plans."
+            guidance:
+              - type: implementation_note
+                content: "Keep opportunities distinct from risks so improvement potential is actively evaluated."
+            audit_questions:
+              - question: "How does the organization separately record, prioritize, and evaluate quality opportunities?"
+                question_type: document_review
+                expected_evidence: "Opportunity register and action tracking."
+      - number: "6.2"
+        title: Quality objectives and planning to achieve them
+        requirements:
+          - code: "6.2"
+            title: Measurable quality objectives
+            type: requirement
+            interpretation: "Set measurable objectives with owners, targets, deadlines, resources, and monitoring plans."
+            audit_questions:
+              - question: "Do quality objectives specify targets, owners, measurement cadence, and evaluation methods?"
+                question_type: measurement
+                expected_evidence: "Objectives register and measurement logs."
+      - number: "6.3"
+        title: Planning of changes
+        requirements:
+          - code: "6.3"
+            title: Controlled change management
+            type: requirement
+            interpretation: "Evaluate purpose, potential consequences, QMS integrity, resources, and reassigned responsibilities before implementing changes."
+            audit_questions:
+              - question: "How are planned changes to the QMS evaluated and approved prior to rollout?"
+                question_type: sampling
+                expected_evidence: "Change requests, impact assessments, approvals."
+
+  - number: "7"
+    title: Support
+    children:
+      - number: "7.1"
+        title: Resources
+        requirements:
+          - code: "7.1.1"
+            title: General resources, people, infrastructure and environment
+            type: requirement
+            interpretation: "Provide adequate personnel, tooling, infrastructure, and working environment for consistent delivery."
+            audit_questions:
+              - question: "How are resource and infrastructure needs reviewed and provisioned?"
+                question_type: interview
+                expected_evidence: "Resource plans, maintenance logs."
+          - code: "7.1.5"
+            title: Monitoring and measuring resources
+            type: requirement
+            interpretation: "Verify suitability and calibration/verification of measurement tools or test automation used for quality decisions."
+            audit_questions:
+              - question: "How are monitoring/testing tools verified for accuracy and fitness for purpose?"
+                question_type: sampling
+                expected_evidence: "Calibration or test-suite verification records."
+          - code: "7.1.6"
+            title: Organizational knowledge
+            type: requirement
+            interpretation: "Capture, maintain, and share operational knowledge necessary to sustain consistent quality."
+            audit_questions:
+              - question: "How is critical operational knowledge retained and shared across teams?"
+                question_type: document_review
+                expected_evidence: "Knowledge base, runbooks, lessons-learned records."
+      - number: "7.2"
+        title: Competence
+        requirements:
+          - code: "7.2"
+            title: Competence and training effectiveness
+            type: requirement
+            interpretation: "Determine required competencies, retain training evidence, and evaluate effectiveness of actions taken to close gaps."
+            audit_questions:
+              - question: "Can the organization demonstrate personnel competence and evaluate training effectiveness?"
+                question_type: sampling
+                expected_evidence: "Training records, competence matrices."
+      - number: "7.3"
+        title: Awareness
+        requirements:
+          - code: "7.3"
+            title: Personnel awareness
+            type: requirement
+            interpretation: "Ensure personnel understand the quality policy, relevant objectives, quality culture, and implications of nonconformance."
+            audit_questions:
+              - question: "Can interviewed staff explain how their work contributes to quality objectives?"
+                question_type: interview
+                expected_evidence: "Interview notes, onboarding checklists."
+      - number: "7.4"
+        title: Communication
+        requirements:
+          - code: "7.4"
+            title: Internal and external communications
+            type: requirement
+            interpretation: "Define what, when, with whom, how, and who communicates quality-related information."
+            audit_questions:
+              - question: "Is there a defined communication plan covering internal and external stakeholders?"
+                question_type: document_review
+                expected_evidence: "Communication matrix."
+      - number: "7.5"
+        title: Documented information
+        requirements:
+          - code: "7.5"
+            title: Control of documented information
+            type: requirement
+            interpretation: "Manage document creation, approval, versioning, distribution, access, retention, and prevention of unintended use of obsolete versions."
+            audit_questions:
+              - question: "Are controlled documents versioned, reviewed, approved, and protected from silent overwrite?"
+                question_type: sampling
+                expected_evidence: "Document register, version history, approval records."
+
+  - number: "8"
+    title: Operation
+    children:
+      - number: "8.1"
+        title: Operational planning and control
+        requirements:
+          - code: "8.1"
+            title: Operational delivery controls
+            type: requirement
+            interpretation: "Plan, execute, and monitor delivery processes against acceptance criteria and retain operational records."
+            audit_questions:
+              - question: "Are operational acceptance criteria defined and verified for sampled deliverables?"
+                question_type: sampling
+                expected_evidence: "Work instructions, acceptance records."
+      - number: "8.2"
+        title: Requirements for products and services
+        requirements:
+          - code: "8.2"
+            title: Customer requirement determination and review
+            type: requirement
+            interpretation: "Confirm the organization can meet stated, statutory, and implied customer requirements before committing."
+            audit_questions:
+              - question: "Sample recent engagements: were requirements reviewed and confirmed before commitment?"
+                question_type: sampling
+                expected_evidence: "Approved proposals, requirement specs."
+      - number: "8.3"
+        title: Design and development
+        requirements:
+          - code: "8.3"
+            title: Design and development lifecycle controls
+            type: requirement
+            interpretation: "Apply structured planning, inputs, reviews, verification, validation, outputs, and change control to design work."
+            audit_questions:
+              - question: "Are design reviews, verification, and validation records traceable to requirements?"
+                question_type: sampling
+                expected_evidence: "Design review notes, test/QA sign-offs."
+      - number: "8.4"
+        title: Control of externally provided processes, products and services
+        requirements:
+          - code: "8.4"
+            title: Supplier and external-provider evaluation
+            type: requirement
+            interpretation: "Evaluate, select, monitor, and re-evaluate suppliers proportionate to their impact on quality."
+            audit_questions:
+              - question: "How are critical suppliers evaluated and monitored for ongoing performance?"
+                question_type: sampling
+                expected_evidence: "Approved supplier list, periodic reviews."
+      - number: "8.5"
+        title: Production and service provision
+        requirements:
+          - code: "8.5"
+            title: Controlled execution, traceability and preservation
+            type: requirement
+            interpretation: "Execute delivery under controlled conditions with traceability, customer property protection, and post-delivery support."
+            audit_questions:
+              - question: "How is traceability maintained across delivery stages and post-delivery activities?"
+                question_type: observation
+                expected_evidence: "Delivery logs, release records."
+      - number: "8.6"
+        title: Release of products and services
+        requirements:
+          - code: "8.6"
+            title: Release authorization
+            type: requirement
+            interpretation: "Verify completion of planned checks and record the authority approving release."
+            audit_questions:
+              - question: "Is release authorization recorded with evidence that verification checks passed?"
+                question_type: sampling
+                expected_evidence: "Release approvals, QA sign-off records."
+      - number: "8.7"
+        title: Control of nonconforming outputs
+        requirements:
+          - code: "8.7"
+            title: Handling nonconforming outputs
+            type: requirement
+            interpretation: "Identify, segregate, correct, or concede nonconforming outputs and retain disposition records."
+            audit_questions:
+              - question: "How are nonconforming deliverables flagged, controlled, and verified after correction?"
+                question_type: sampling
+                expected_evidence: "Defect/nonconformance log and disposition records."
+
+  - number: "9"
+    title: Performance evaluation
+    children:
+      - number: "9.1"
+        title: Monitoring, measurement, analysis and evaluation
+        requirements:
+          - code: "9.1.1"
+            title: Performance monitoring and analysis
+            type: requirement
+            interpretation: "Determine what to monitor, methods, schedule, and analysis to evaluate QMS effectiveness."
+            audit_questions:
+              - question: "Are KPIs regularly measured, analyzed, and used to drive decisions?"
+                question_type: measurement
+                expected_evidence: "KPI dashboards, analysis reports."
+          - code: "9.1.2"
+            title: Customer satisfaction
+            type: requirement
+            interpretation: "Monitor customer perceptions of how well expectations are fulfilled."
+            audit_questions:
+              - question: "What sources are used to monitor customer satisfaction and track trends?"
+                question_type: document_review
+                expected_evidence: "Surveys, feedback logs, support metrics."
+      - number: "9.2"
+        title: Internal audit
+        requirements:
+          - code: "9.2"
+            title: Internal audit programme and execution
+            type: requirement
+            interpretation: "Plan and execute objective, impartial internal audits at planned intervals covering all relevant processes and criteria."
+            audit_questions:
+              - question: "Is an internal audit programme maintained with documented auditor independence?"
+                question_type: document_review
+                expected_evidence: "Audit programme, conflict declarations, issued audit reports."
+      - number: "9.3"
+        title: Management review
+        requirements:
+          - code: "9.3"
+            title: Management review inputs and outputs
+            type: requirement
+            interpretation: "Periodically review QMS suitability, adequacy, and effectiveness with documented decisions, resource needs, and improvement actions."
+            audit_questions:
+              - question: "Do management reviews cover required inputs and produce tracked decisions and actions?"
+                question_type: document_review
+                expected_evidence: "Management review agenda, minutes, action tracker."
+
+  - number: "10"
+    title: Improvement
+    children:
+      - number: "10.1"
+        title: Continual improvement
+        requirements:
+          - code: "10.1"
+            title: Continual improvement initiatives
+            type: requirement
+            interpretation: "Use performance trends, audit outcomes, and feedback to drive ongoing suitability and effectiveness improvements."
+            audit_questions:
+              - question: "Provide examples of continual improvement initiatives initiated from QMS data."
+                question_type: interview
+                expected_evidence: "Improvement register, before/after metrics."
+      - number: "10.2"
+        title: Nonconformity and corrective action
+        requirements:
+          - code: "10.2"
+            title: Root cause analysis and corrective action effectiveness
+            type: requirement
+            interpretation: "React to nonconformities, investigate root cause, execute proportionate actions, verify implementation, and assess effectiveness."
+            audit_questions:
+              - question: "For sampled findings, was root cause analyzed and effectiveness verified before closure?"
+                question_type: sampling
+                expected_evidence: "CAPA records, RCA notes, effectiveness verification."

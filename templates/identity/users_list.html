@@ -1,0 +1,34 @@
+{% extends "base/base.html" %}
+{% block breadcrumb %}Identity / Users &amp; Roles{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-xl font-semibold">Users &amp; Composable Roles</h1>
+</div>
+<div class="bg-white border border-slate-200 rounded-xl overflow-hidden mb-6">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 border-b border-slate-200 text-left text-slate-600">
+      <tr><th class="px-4 py-3">User</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Assigned Roles</th></tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      {% for u in users %}
+      <tr>
+        <td class="px-4 py-3"><div class="font-medium">{{ u.full_name }}</div><div class="text-xs text-slate-500">{{ u.email }}</div></td>
+        <td class="px-4 py-3">{% if u.is_active %}<span class="px-2 py-0.5 text-xs rounded bg-emerald-50 text-emerald-700">Active</span>{% else %}<span class="px-2 py-0.5 text-xs rounded bg-slate-100 text-slate-600">Inactive</span>{% endif %}</td>
+        <td class="px-4 py-3">{% for ur in u.user_roles.all %}<span class="inline-block mr-1 mb-1 px-2 py-0.5 text-xs rounded bg-slate-100 text-slate-700">{{ ur.role.name }}</span>{% empty %}<span class="text-slate-400 text-xs">No roles assigned</span>{% endfor %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="bg-white border border-slate-200 rounded-xl p-5">
+  <h2 class="text-sm font-semibold mb-3">System Roles</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+    {% for r in roles %}
+    <div class="border border-slate-100 rounded-lg p-3 bg-slate-50">
+      <div class="font-medium text-slate-800">{{ r.name }}</div>
+      <div class="text-xs text-slate-500 mt-1">{{ r.description }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

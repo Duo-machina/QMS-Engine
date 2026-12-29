@@ -1,0 +1,40 @@
+{% extends "base/base.html" %}
+{% block breadcrumb %}Internal Audits{% endblock %}
+{% block content %}
+<h1 class="text-xl font-semibold mb-6">Internal Audit Programmes</h1>
+<div class="bg-white border border-slate-200 rounded-xl p-5 mb-6">
+  <h2 class="text-sm font-semibold mb-3">Create Audit Programme</h2>
+  <form method="post" class="grid grid-cols-1 md:grid-cols-4 gap-3 text-sm">
+    {% csrf_token %}<input type="hidden" name="kind" value="programme">
+    <input name="name" placeholder="2027 Integrated Audit Programme" required class="rounded-lg border border-slate-300 px-3 py-2">
+    <input name="period_start" type="date" required class="rounded-lg border border-slate-300 px-3 py-2">
+    <input name="period_end" type="date" required class="rounded-lg border border-slate-300 px-3 py-2">
+    <button class="bg-slate-900 text-white rounded-lg px-4 py-2 font-medium">Create Programme</button>
+  </form>
+</div>
+{% for prog in programmes %}
+<div class="bg-white border border-slate-200 rounded-xl p-5 mb-5">
+  <div class="flex justify-between items-center mb-3">
+    <div><h2 class="font-semibold">{{ prog.name }}</h2><div class="text-xs text-slate-500">{{ prog.period_start }} → {{ prog.period_end }}</div></div>
+  </div>
+  <div class="divide-y divide-slate-100 text-sm mb-4">
+    {% for a in prog.audits.all %}
+      <div class="py-2.5 flex justify-between items-center">
+        <a href="{% url 'audit-workspace' a.pk %}" class="font-medium hover:underline">{{ a.audit_code }} — {{ a.title }}</a>
+        <span class="px-2 py-0.5 text-xs rounded bg-slate-100 text-slate-700">{{ a.get_status_display }}</span>
+      </div>
+    {% empty %}<div class="py-2 text-slate-400">No audits scheduled in this programme yet.</div>{% endfor %}
+  </div>
+  <form method="post" class="grid grid-cols-1 md:grid-cols-5 gap-2 text-xs pt-3 border-t border-slate-100">
+    {% csrf_token %}<input type="hidden" name="kind" value="audit"><input type="hidden" name="programme_id" value="{{ prog.id }}">
+    <input name="audit_code" placeholder="AUD-2027-001" required class="border rounded px-2 py-1.5">
+    <input name="title" placeholder="Audit title" required class="border rounded px-2 py-1.5">
+    <input name="planned_start" type="datetime-local" required class="border rounded px-2 py-1.5">
+    <input name="planned_end" type="datetime-local" required class="border rounded px-2 py-1.5">
+    <button class="bg-slate-800 text-white rounded px-3 py-1.5 font-medium">Schedule Audit</button>
+  </form>
+</div>
+{% empty %}
+<div class="bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-500">No audit programmes created yet.</div>
+{% endfor %}
+{% endblock %}

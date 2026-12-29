@@ -1,0 +1,55 @@
+{% extends "base/base.html" %}
+{% block breadcrumb %}<a href="{% url 'documents-list' %}" class="hover:underline">Documents</a> / {{ document.document_code }}{% endblock %}
+{% block content %}
+<div class="bg-white border border-slate-200 rounded-xl p-6 mb-6 flex items-start justify-between">
+  <div>
+    <div class="text-xs font-mono text-slate-500">{{ document.document_code }} · {{ document.get_document_type_display }}</div>
+    <h1 class="text-xl font-semibold mt-1">{{ document.title }}</h1>
+    <div class="text-sm text-slate-500 mt-1">Owner: {{ document.owner.email }}</div>
+  </div>
+  <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-800">{{ document.get_status_display }}</span>
+</div>
+
+<div class="bg-white border border-slate-200 rounded-xl p-5 mb-6">
+  <h2 class="text-sm font-semibold mb-3">Workflow Actions</h2>
+  <div class="flex flex-wrap gap-2">
+    {% if document.status == 'draft' %}
+      <form method="post">{% csrf_token %}<input type="hidden" name="action" value="submit"><button class="px-3 py-1.5 bg-slate-900 text-white rounded-lg text-sm">Submit for Review</button></form>
+    {% elif document.status == 'internal_review' %}
+      <form method="post" class="flex gap-2">{% csrf_token %}<input type="hidden" name="action" value="approve"><input name="comments" placeholder="Approval note" class="border rounded px-2 py-1 text-sm"><button class="px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-sm">Approve</button></form>
+      <form method="post">{% csrf_token %}<input type="hidden" name="action" value="return"><button class="px-3 py-1.5 bg-amber-500 text-white rounded-lg text-sm">Return</button></form>
+    {% elif document.status == 'approved' %}
+      <form method="post">{% csrf_token %}<input type="hidden" name="action" value="publish"><button class="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-sm">Publish</button></form>
+    {% elif document.status == 'published' %}
+      <form method="post">{% csrf_token %}<input type="hidden" name="action" value="withdraw"><button class="px-3 py-1.5 bg-red-600 text-white rounded-lg text-sm">Withdraw</button></form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="bg-white border border-slate-200 rounded-xl p-5 mb-6">
+  <h2 class="text-sm font-semibold mb-3">Upload New Version</h2>
+  <form method="post" enctype="multipart/form-data" class="flex flex-wrap gap-3 text-sm">
+    {% csrf_token %}<input type="hidden" name="action" value="new_version">
+    <input name="change_summary" placeholder="Summary of changes" class="border border-slate-300 rounded-lg px-3 py-1.5 flex-1">
+    <input name="file" type="file" class="text-xs">
+    <button class="px-3 py-1.5 bg-slate-900 text-white rounded-lg">Create Version</button>
+  </form>
+</div>
+
+<div class="bg-white border border-slate-200 rounded-xl p-5">
+  <h2 class="text-sm font-semibold mb-3">Version History</h2>
+  <div class="divide-y divide-slate-100 text-sm">
+    {% for v in document.versions.all %}
+      <div class="py-3 flex justify-between items-center">
+        <div>
+          <span class="font-medium">v{{ v.version_number }}</span>
+          {% if v.is_locked %}<span class="ml-1 text-xs px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700">Locked</span>{% endif %}
+          <span class="text-slate-500 ml-2">{{ v.change_summary }}</span>
+          {% if v.checksum_sha256 %}<div class="text-xs font-mono text-slate-400 mt-0.5">SHA-256: {{ v.checksum_sha256|slice:":16" }}…</div>{% endif %}
+        </div>
+        <div class="text-xs text-slate-400">{{ v.created_by.email }} · {{ v.created_at|date:"Y-m-d H:i" }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

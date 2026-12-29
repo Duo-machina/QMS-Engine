@@ -1,0 +1,22 @@
+<aside class="w-64 bg-slate-900 text-slate-200 flex-shrink-0 flex flex-col">
+  <div class="px-5 py-4 border-b border-slate-800">
+    <a href="{% url 'dashboard' %}" class="text-lg font-semibold text-white tracking-tight">QMS Engine</a>
+    <p class="text-xs text-slate-400 mt-0.5">Integrated Management System</p>
+  </div>
+  <nav class="flex-1 px-3 py-4 space-y-1 text-sm">
+    <a href="{% url 'dashboard' %}" class="block px-3 py-2 rounded-md hover:bg-slate-800 {% if request.resolver_match.url_name == 'dashboard' %}bg-slate-800 text-white font-medium{% endif %}">Overview</a>
+    <a href="{% url 'organization-overview' %}" class="block px-3 py-2 rounded-md hover:bg-slate-800 {% if 'organization' in request.path %}bg-slate-800 text-white font-medium{% endif %}">Organization</a>
+    <a href="{% url 'users-list' %}" class="block px-3 py-2 rounded-md hover:bg-slate-800 {% if 'users' in request.path %}bg-slate-800 text-white font-medium{% endif %}">Users &amp; Roles</a>
+    <a href="{% url 'processes-list' %}" class="block px-3 py-2 rounded-md hover:bg-slate-800 {% if 'processes' in request.path %}bg-slate-800 text-white font-medium{% endif %}">Processes</a>
+    <a href="{% url 'frameworks-list' %}" class="block px-3 py-2 rounded-md hover:bg-slate-800 {% if 'frameworks' in request.path %}bg-slate-800 text-white font-medium{% endif %}">Frameworks</a>
+    <a href="{% url 'controls-list' %}" class="block px-3 py-2 rounded-md hover:bg-slate-800 {% if 'controls' in request.path %}bg-slate-800 text-white font-medium{% endif %}">Controls</a>
+    <a href="{% url 'documents-list' %}" class="block px-3 py-2 rounded-md hover:bg-slate-800 {% if 'documents' in request.path %}bg-slate-800 text-white font-medium{% endif %}">Documents</a>
+    <a href="{% url 'evidence-list' %}" class="block px-3 py-2 rounded-md hover:bg-slate-800 {% if 'evidence' in request.path %}bg-slate-800 text-white font-medium{% endif %}">Evidence</a>
+    <a href="{% url 'risks-list' %}" class="block px-3 py-2 rounded-md hover:bg-slate-800 {% if 'risks' in request.path %}bg-slate-800 text-white font-medium{% endif %}">Risks &amp; Opportunities</a>
+    <a href="{% url 'assessments-list' %}" class="block px-3 py-2 rounded-md hover:bg-slate-800 {% if 'assessments' in request.path %}bg-slate-800 text-white font-medium{% endif %}">Assessments</a>
+    <a href="{% url 'audits-list' %}" class="block px-3 py-2 rounded-md hover:bg-slate-800 {% if 'audits' in request.path %}bg-slate-800 text-white font-medium{% endif %}">Internal Audits</a>
+  </nav>
+  <div class="px-5 py-3 border-t border-slate-800 text-xs text-slate-400">
+    Apache 2.0 · v{{ app_version }}
+  </div>
+</aside>

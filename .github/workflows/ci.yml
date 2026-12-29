@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: uv sync --all-groups
+      - run: uv run ruff check backend tests
+      - run: uv run ruff format --check backend tests
+      - run: uv run mypy backend
+
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: qms_test
+          POSTGRES_USER: qms
+          POSTGRES_PASSWORD: qms
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U qms -d qms_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.test
+      DATABASE_URL: postgresql://qms:qms@localhost:5432/qms_test
+      USE_S3_STORAGE: "False"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: uv sync --all-groups
+      - run: uv run python backend/manage.py makemigrations --check --dry-run
+      - run: uv run python backend/manage.py import_framework_pack framework_packs/iso-9001-2026/pack.yaml --dry-run
+      - run: uv run python backend/manage.py import_framework_pack framework_packs/iso-iec-27001-2022/pack.yaml --dry-run
+      - run: uv run python backend/manage.py import_framework_pack framework_packs/iso-14001-2026/pack.yaml --dry-run
+      - run: uv run pytest --cov=backend
