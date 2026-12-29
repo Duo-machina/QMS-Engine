@@ -8,7 +8,7 @@ fi
 
 if [ "${RUN_COLLECTSTATIC:-1}" = "1" ]; then
     echo "Collecting static files..."
-    python /app/backend/manage.py collectstatic --noinput
+    python /app/backend/manage.py collectstatic --noinput --ignore css/input.css
 fi
 
 exec "$@"

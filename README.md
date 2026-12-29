@@ -56,11 +56,27 @@ uv run ruff check backend tests
 uv run mypy backend
 ```
 
+## Version History
+
+| Version | Product | Status | Stack | Notes |
+|---|---|---|---|---|
+| `v0.1.0-alpha` | **QMS Engine (V2)** | Current (pre-release) | Python 3.13, Django 5.2 LTS, `uv` | [Release Notes](docs/releases/v2.md) · [Changelog](CHANGELOG.md) |
+| `v1.0.0` | **TrustPortal (V1)** | Legacy (frozen tag) | Django 5.0.7, `requirements.txt` | [Release Notes](docs/releases/v1.md) · [Migration Guide](docs/migration/v1-to-v2.md) |
+
 ## Documentation
 
-- Specification: [docs/specifications/Plan_ISO_Audit_Engine.md](docs/specifications/Plan_ISO_Audit_Engine.md)
+- Documentation index: [docs/README.md](docs/README.md)
+- Architecture overview: [docs/architecture/overview.md](docs/architecture/overview.md)
+- REST API v1 overview: [docs/api/overview.md](docs/api/overview.md)
+- Security baseline: [docs/security/overview.md](docs/security/overview.md)
+- Deployment & bootstrap: [docs/operations/deployment.md](docs/operations/deployment.md)
+- Object storage options: [docs/operations/storage.md](docs/operations/storage.md)
+- V1 → V2 migration guide: [docs/migration/v1-to-v2.md](docs/migration/v1-to-v2.md)
+- Release notes: [v1.0.0 (TrustPortal V1)](docs/releases/v1.md) · [v0.1.0-alpha (QMS Engine V2)](docs/releases/v2.md)
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
+- Original specification: [docs/specifications/Plan_ISO_Audit_Engine.md](docs/specifications/Plan_ISO_Audit_Engine.md)
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
-- Security: [SECURITY.md](SECURITY.md)
+- Security policy: [SECURITY.md](SECURITY.md)
 
 ## Non-Negotiable Engineering Principles
 
