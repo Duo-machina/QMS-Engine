@@ -1,0 +1,797 @@
+# ComplianceOS Blueprint
+
+**An Open Compliance Operating System for ISO 27001, ISO 9001, NDPR, GDPR, SOC 2, and Future Frameworks**
+
+The objective is not to hardcode ISO requirements. The objective is to build a compliance engine that can ingest any framework and assess organizations against it.
+
+---
+
+# System Architecture
+
+```text
+ComplianceOS
+│
+├── Identity & Multi-Tenancy
+│
+├── Framework Engine
+│
+├── Control Library
+│
+├── Evidence Repository
+│
+├── Audit Management
+│
+├── CAPA Management
+│
+├── Risk Management
+│
+├── Policy Management
+│
+├── AI Assessment Engine
+│
+├── Reporting Engine
+│
+├── Workflow Engine
+│
+├── Notification Engine
+│
+└── API Gateway
+```
+
+---
+
+# Layer 1 — Multi-Tenant Foundation
+
+This should be your first module.
+
+## Models
+
+```python
+Tenant
+    id
+    name
+    industry
+    size
+    country
+
+OrganizationProfile
+    tenant
+    certification_goals
+    scope
+    exclusions
+
+User
+    tenant
+    role
+```
+
+## Roles
+
+```text
+Super Admin
+
+Compliance Manager
+
+Internal Auditor
+
+Department Head
+
+Employee
+
+External Auditor
+```
+
+---
+
+# Layer 2 — Framework Engine
+
+The most important component.
+
+Every framework becomes data.
+
+## Framework
+
+```python
+Framework
+    id
+    code
+    name
+    version
+```
+
+Example:
+
+```text
+ISO27001
+ISO9001
+NDPR
+GDPR
+SOC2
+```
+
+---
+
+## Clauses
+
+```python
+Clause
+    framework
+    parent
+    title
+    description
+```
+
+Example:
+
+```text
+A.5
+A.5.1
+A.5.2
+```
+
+---
+
+## Controls
+
+```python
+Control
+    framework
+    clause
+    title
+    objective
+    description
+```
+
+---
+
+## Evidence Requirements
+
+```python
+EvidenceRequirement
+    control
+    evidence_type
+    mandatory
+```
+
+Example:
+
+```text
+Information Security Policy
+
+Risk Assessment
+
+Management Review
+
+Training Record
+```
+
+---
+
+# Layer 3 — Evidence Repository
+
+The heart of audit readiness.
+
+## Evidence
+
+```python
+Evidence
+    tenant
+    title
+    type
+    uploaded_by
+    file
+    status
+```
+
+---
+
+## Evidence Mapping
+
+```python
+EvidenceControl
+    evidence
+    control
+```
+
+One document may satisfy many controls.
+
+Example:
+
+```text
+Security Policy
+
+→ A.5.1
+→ A.5.2
+→ A.5.3
+```
+
+---
+
+# Layer 4 — AI Knowledge Layer
+
+Use RAG.
+
+## Collections
+
+```text
+ISO27001 Controls
+
+ISO9001 Controls
+
+Policies
+
+Evidence
+
+Past Audits
+
+Corrective Actions
+```
+
+---
+
+## Vector Database
+
+Possible options:
+
+* PostgreSQL + pgvector
+* Qdrant
+* Weaviate
+
+For PluggedSpace:
+
+```text
+PostgreSQL + pgvector
+```
+
+is enough initially.
+
+---
+
+# Layer 5 — Assessment Engine
+
+This is the AI auditor.
+
+---
+
+## Assessment Pipeline
+
+```text
+Document
+      ↓
+Parser
+      ↓
+Chunking
+      ↓
+Embeddings
+      ↓
+Control Matching
+      ↓
+Scoring
+      ↓
+Compliance Result
+```
+
+---
+
+## Example
+
+User uploads:
+
+```text
+Access Control Policy.pdf
+```
+
+Engine evaluates:
+
+```text
+Control A.5.15
+
+Status:
+Compliant
+
+Evidence:
+Found
+
+Confidence:
+91%
+```
+
+---
+
+# Compliance Scoring
+
+```python
+Compliant = 100
+
+Partial = 50
+
+NonCompliant = 0
+```
+
+Control score:
+
+```python
+score = sum(controls) / total
+```
+
+---
+
+# Layer 6 — Risk Engine
+
+Mandatory for ISO27001.
+
+---
+
+## Asset Register
+
+```python
+Asset
+    owner
+    classification
+    location
+```
+
+---
+
+## Risk Register
+
+```python
+Risk
+    title
+    asset
+    threat
+    vulnerability
+    likelihood
+    impact
+```
+
+---
+
+## Risk Formula
+
+Likelihood:
+
+```text
+1-5
+```
+
+Impact:
+
+```text
+1-5
+```
+
+Risk:
+
+```text
+Likelihood × Impact
+```
+
+---
+
+## AI Risk Discovery
+
+Example:
+
+```text
+AWS credentials found in repo.
+
+Risk:
+Credential Exposure
+```
+
+---
+
+# Layer 7 — Internal Audit Engine
+
+---
+
+## Audit Program
+
+```python
+AuditProgram
+    tenant
+    year
+```
+
+---
+
+## Audit
+
+```python
+Audit
+    framework
+    auditor
+    scope
+    date
+```
+
+---
+
+## Audit Checklist
+
+Generated automatically.
+
+```text
+Clause 4
+
+Question 1
+
+Question 2
+
+Question 3
+```
+
+---
+
+# Audit Workflow
+
+```text
+Create Audit
+      ↓
+Prepare Checklist
+      ↓
+Review Evidence
+      ↓
+Record Findings
+      ↓
+Create CAPA
+      ↓
+Verify
+      ↓
+Close
+```
+
+---
+
+# Layer 8 — Findings Engine
+
+```python
+Finding
+    audit
+    severity
+    description
+```
+
+---
+
+## Severity
+
+```text
+Minor
+
+Major
+
+Observation
+
+Opportunity for Improvement
+```
+
+---
+
+# Layer 9 — CAPA Engine
+
+Corrective and Preventive Action.
+
+```python
+CAPA
+    finding
+    owner
+    root_cause
+    action
+    due_date
+```
+
+---
+
+Workflow:
+
+```text
+Open
+↓
+Assigned
+↓
+Implemented
+↓
+Verified
+↓
+Closed
+```
+
+---
+
+# Layer 10 — Policy Engine
+
+One of the highest-value features.
+
+---
+
+Templates:
+
+```text
+Information Security Policy
+
+Access Control Policy
+
+Incident Response Policy
+
+Business Continuity Policy
+
+Vendor Management Policy
+
+Quality Policy
+
+Quality Manual
+```
+
+---
+
+AI generates:
+
+```text
+Policy
+Procedure
+Work Instruction
+Forms
+```
+
+based on organization profile.
+
+---
+
+# Layer 11 — Continuous Monitoring
+
+Instead of annual audits.
+
+---
+
+Sources:
+
+```text
+GitHub
+
+GitLab
+
+AWS
+
+Azure
+
+Google Workspace
+
+Microsoft 365
+```
+
+---
+
+Examples:
+
+```text
+No MFA
+
+Inactive users
+
+Public storage bucket
+
+Expired certificates
+```
+
+---
+
+Create automatic findings.
+
+---
+
+# Layer 12 — Workflow Engine
+
+Build this early.
+
+Everything becomes workflow-driven.
+
+```python
+Workflow
+    trigger
+    action
+```
+
+Examples:
+
+```text
+Evidence Expired
+→ Notify Owner
+
+Audit Due
+→ Create Audit
+
+CAPA Overdue
+→ Escalate
+```
+
+---
+
+# Layer 13 — Reporting Engine
+
+Generate:
+
+### ISO Readiness Report
+
+```text
+Current Score
+
+Gap Analysis
+
+Recommendations
+```
+
+---
+
+### Executive Report
+
+```text
+Top Risks
+
+Open Findings
+
+CAPAs
+
+Compliance Trend
+```
+
+---
+
+### Certification Readiness Report
+
+```text
+Clause-by-Clause Analysis
+```
+
+---
+
+# AI Agent Architecture
+
+Your Akili Weave architecture can drive everything.
+
+## Compliance Agent
+
+Evaluates controls.
+
+---
+
+## Risk Agent
+
+Maintains risk register.
+
+---
+
+## Audit Agent
+
+Conducts audits.
+
+---
+
+## Documentation Agent
+
+Creates policies.
+
+---
+
+## Remediation Agent
+
+Creates CAPAs.
+
+---
+
+## Executive Agent
+
+Creates reports.
+
+---
+
+# Technology Stack
+
+## Backend
+
+```text
+Django
+DRF
+PostgreSQL
+Celery
+Redis
+```
+
+---
+
+## AI
+
+```text
+OpenAI
+Local LLM
+Ollama
+```
+
+---
+
+## Search
+
+```text
+pgvector
+```
+
+---
+
+## Storage
+
+```text
+MinIO
+S3
+```
+
+---
+
+## Frontend
+
+```text
+Next.js
+
+Tailwind
+
+Shadcn
+```
+
+---
+
+# Phase Roadmap
+
+## Phase 1
+
+* Multi-tenancy
+* Framework library
+* Evidence repository
+* Risk register
+* Audit engine
+* Reporting
+
+Result:
+
+```text
+Manual Internal Auditor
+```
+
+---
+
+## Phase 2
+
+* RAG
+* AI evidence review
+* AI gap analysis
+* Policy generation
+
+Result:
+
+```text
+AI Compliance Assistant
+```
+
+---
+
+## Phase 3
+
+* Continuous monitoring
+* Agentic workflows
+* Automated findings
+* CAPA automation
+
+Result:
+
+```text
+AI Compliance Officer
+```
+
+---
+
+## Phase 4
+
+* Community Edition (open source)
+* Enterprise Edition
+* Marketplace for framework packs
+
+At maturity, this stops being an ISO tool and becomes a **Compliance Operating System**, where ISO 27001 and ISO 9001 are simply the first framework packages loaded into the platform. That architecture is what will allow PluggedSpace to scale from serving its own compliance needs to supporting other organizations and regulatory frameworks.
